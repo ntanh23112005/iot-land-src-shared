@@ -1,0 +1,141 @@
+@font-face {
+  font-family: "BeVietnamPro";
+  src: url("/fonts/BeVietnamPro-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  src: url("/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  src: url("/fonts/BeVietnamPro-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  src: url("/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  src: url("/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  font-family: "BeVietnamPro", sans-serif;
+}
+
+/* Main content styles */
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: 2rem;
+  transition: margin-left var(--transition-speed) ease;
+  min-height: 100vh;
+  background-color: #fff9f1;
+
+  color: #333;
+  width: calc(100% - var(--sidebar-width));
+}
+
+.main-content.expanded {
+  margin-left: var(--sidebar-collapsed-width);
+  width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+/* Nút tạo mới chung */
+.btn-create {
+  background-color: #3b7a57;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  transition: all 0.2s ease;
+  margin-right: 16px;
+}
+
+.btn-create:hover {
+  background-color: #6dbf4b;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(59, 122, 87, 0.3);
+}
+
+.btn-create i {
+  font-size: 16px;
+}
+
+.btn-create:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.header-title {
+  font-weight: bolder;
+  font-size: 2rem;
+  text-align: center;
+  color: #a75b2b;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 8px 0 12px 0;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+/* Scroll Bar áp dụng toàn cục */
+* {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #8c6b4a #f0ece3; /* thumb + track */
+}
+
+/* Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+  width: 8px; /* vertical */
+  height: 8px; /* horizontal */
+}
+
+*::-webkit-scrollbar-track {
+  background: #f0ece3; /* màu nâu nhạt cho track */
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #8c6b4a; /* màu nâu đất */
+  border-radius: 4px;
+  border: 2px solid #f0ece3; /* khoảng padding xung quanh thumb */
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #a67c52; /* màu nâu sáng khi hover */
+}
+
+#backToTopBtn {
+  background-color: #c58659;
+  color: white;
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 2000;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  display: none;
+}
+
+#backToTopBtn:hover {
+  background-color: #a75b2b;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  transform: translateY(-5px);
+}

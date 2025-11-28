@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.iot.iotland.user.mapper.UserMapper">
+
+    <!-- Result Map -->
+    <resultMap id="UserResultMap" type="com.iot.iotland.user.entity.User">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="hoVaTen" column="ho_va_ten"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="isActive" column="is_active"/>
+        <result property="status" column="status"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="roleId" column="role_id"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="createdAt" column="created_day"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="updatedAt" column="updated_day"/>
+        <result property="codeIotUser" column="code_iot_user"/>
+    </resultMap>
+
+    <!-- Select All -->
+    <select id="findAll" resultMap="UserResultMap">
+        SELECT user_id,
+               username,
+               password,
+               ho_va_ten,
+               phone_number,
+               is_active,
+               status,
+               is_deleted,
+               role_id,
+               created_by,
+               created_day,
+               updated_by,
+               updated_day,
+               code_iot_user
+        FROM sys_user
+    </select>
+
+    <!-- Select by ID -->
+    <select id="findById" parameterType="int" resultMap="UserResultMap">
+        SELECT user_id,
+               username,
+               password,
+               ho_va_ten,
+               phone_number,
+               is_active,
+               status,
+               is_deleted,
+               role_id,
+               created_by,
+               created_day,
+               updated_by,
+               updated_day,
+               code_iot_user
+        FROM sys_user
+        WHERE user_id = #{id}
+    </select>
+
+    <!-- Insert -->
+    <insert id="insert" parameterType="com.iot.iotland.user.entity.User" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO sys_user (username, password, ho_va_ten, phone_number, email, is_active, is_deleted, status,
+                              role_id,
+                              created_day,
+                              created_by)
+        VALUES (#{username}, #{password}, #{hoVaTen}, #{phoneNumber}, #{email}, #{isActive}, #{isDeleted}, #{status},
+                #{roleId},
+                NOW(),
+                #{createdBy})
+    </insert>
+
+    <!-- Update -->
+    <update id="update" parameterType="com.iot.iotland.user.entity.User">
+        UPDATE sys_user
+        SET username     = #{username},
+            password     = #{password},
+            ho_va_ten    = #{hoVaTen},
+            phone_number = #{phoneNumber},
+            email        = #{email},
+            is_active    = #{isActive},
+            status       = #{status},
+            is_deleted   = #{isDeleted},
+            role_id      = #{roleId},
+            updated_day  = NOW(),
+            updated_by   = #{updatedBy}
+        WHERE user_id = #{userId}
+    </update>
+
+    <!-- Delete -->
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM sys_user
+        WHERE user_id = #{id}
+    </delete>
+
+    <!-- Paged select >>> SEARCH PAGEABLE -->
+    <select id="findAllPaged" parameterType="map" resultMap="UserResultMap">
+        SELECT user_id,
+        username,
+        password,
+        ho_va_ten,
+        email,
+        phone_number,
+        is_active,
+        status,
+        is_deleted,
+        role_id,
+        created_by,
+        created_day,
+        updated_by,
+        updated_day,
+        code_iot_user
+        FROM sys_user
+        <where>
+            <!-- Search -->
+            <if test="userId != null and userId != ''">
+                AND LOWER(user_id) LIKE CONCAT('%', LOWER(#{user_id}), '%')
+            </if>
+            <if test="username != null and username != ''">
+                AND LOWER(username) LIKE CONCAT('%', LOWER(#{username}), '%')
+            </if>
+            <if test="hoVaTen != null and hoVaTen != ''">
+                AND LOWER(ho_va_ten) LIKE CONCAT('%', LOWER(#{hoVaTen}), '%')
+            </if>
+            <if test="email != null and email != ''">
+                AND LOWER(email) LIKE CONCAT('%', LOWER(#{email}), '%')
+            </if>
+            <if test="phoneNumber != null and phoneNumber != ''">
+                AND phone_number LIKE CONCAT('%', #{phoneNumber}, '%')
+            </if>
+            <if test="codeIotUser != null and codeIotUser != ''">
+                AND code_iot_user LIKE CONCAT('%', #{codeIotUser}, '%')
+            </if>
+
+            <!-- Filter -->
+            <if test="roleId != null">
+                AND role_id = #{roleId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="isActive != null">
+                AND is_active = #{isActive}
+            </if>
+            <if test="isDeleted != null">
+                AND is_deleted = #{isDeleted}
+            </if>
+        </where>
+        ORDER BY user_id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <!-- Count with filters -->
+    <select id="countAll" parameterType="map" resultType="long">
+        SELECT COUNT(user_id)
+        FROM sys_user
+        <where>
+            <!-- Search -->
+            <if test="userId != null and userId != ''">
+                AND CAST(user_id AS CHAR) LIKE CONCAT('%', #{userId}, '%')
+            </if>
+            <if test="username != null and username != ''">
+                AND LOWER(username) LIKE CONCAT('%', LOWER(#{username}), '%')
+            </if>
+            <if test="hoVaTen != null and hoVaTen != ''">
+                AND LOWER(ho_va_ten) LIKE CONCAT('%', LOWER(#{hoVaTen}), '%')
+            </if>
+            <if test="email != null and email != ''">
+                AND LOWER(email) LIKE CONCAT('%', LOWER(#{email}), '%')
+            </if>
+            <if test="phoneNumber != null and phoneNumber != ''">
+                AND phone_number LIKE CONCAT('%', #{phoneNumber}, '%')
+            </if>
+            <if test="codeIotUser != null and codeIotUser != ''">
+                AND code_iot_user LIKE CONCAT('%', #{codeIotUser}, '%')
+            </if>
+
+            <!-- Filter -->
+            <if test="roleId != null">
+                AND role_id = #{roleId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="isActive != null">
+                AND is_active = #{isActive}
+            </if>
+            <if test="isDeleted != null">
+                AND is_deleted = #{isDeleted}
+            </if>
+        </where>
+    </select>
+
+
+    <!-- Select by Username -->
+    <select id="findByUsername" parameterType="string" resultMap="UserResultMap">
+        SELECT user_id,
+               username,
+               password,
+               ho_va_ten,
+               email,
+               phone_number,
+               is_active,
+               status,
+               is_deleted,
+               role_id,
+               created_by,
+               created_day,
+               updated_by,
+               updated_day,
+               code_iot_user
+        FROM sys_user
+        WHERE username = #{username}
+    </select>
+
+    <!-- Select by Username -->
+    <select id="findByPhone" parameterType="int" resultMap="UserResultMap">
+        SELECT user_id,
+               username,
+               password,
+               ho_va_ten,
+               phone_number,
+               is_active,
+               status,
+               is_deleted,
+               role_id,
+               created_by,
+               created_day,
+               updated_by,
+               updated_day,
+               code_iot_user
+        FROM sys_user
+        WHERE phone_number = #{phone}
+    </select>
+
+</mapper>

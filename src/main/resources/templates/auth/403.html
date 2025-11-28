@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>403 - Truy cập bị từ chối</title>
+    <link rel="stylesheet" th:href="@{/css/layout/layout.css}" />
+    <style>
+      :root {
+        --primary-color: #d49a6a;
+        --primary-dark: #b87449;
+        --primary-light: #e0a978;
+        --bg-light: #fffdf9;
+        --bg-warm: #fff7ef;
+        --bg-cream: #f9eee3;
+        --text-dark: #5a4633;
+        --text-primary: #2b2b2b;
+        --text-muted: #666;
+        --green-primary: #4ca26b;
+        --green-dark: #3b7a57;
+        --green-bright: #6dbf4b;
+        --shadow-primary: rgba(90, 70, 51, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--primary-light) 0%,
+          var(--primary-dark) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: var(--bg-light);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px var(--shadow-primary);
+        padding: 60px 40px;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        animation: fadeIn 0.6s ease-out;
+        border-top: 5px solid var(--primary-color);
+      }
+
+      .error-code {
+        font-size: 120px;
+        font-weight: bold;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--primary-dark) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .lock-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: swing 1s ease-in-out infinite;
+        filter: drop-shadow(0 4px 6px var(--shadow-primary));
+      }
+
+      h1 {
+        color: var(--text-dark);
+        font-size: 32px;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      p {
+        color: var(--text-muted);
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 40px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px var(--shadow-primary);
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--green-primary) 0%,
+          var(--green-dark) 100%
+        );
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(
+          135deg,
+          var(--green-bright) 0%,
+          var(--green-primary) 100%
+        );
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(76, 162, 107, 0.4);
+      }
+
+      .btn-secondary {
+        background: var(--bg-cream);
+        color: var(--text-dark);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 154, 106, 0.4);
+      }
+
+      .info-box {
+        background: var(--bg-warm);
+        border-left: 4px solid var(--primary-color);
+        padding: 15px;
+        margin-top: 30px;
+        border-radius: 8px;
+        text-align: left;
+      }
+
+      .info-box p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: var(--text-dark);
+      }
+
+      .info-box strong {
+        color: var(--primary-dark);
+      }
+
+      .countdown-text {
+        color: var(--green-dark);
+        font-weight: 600;
+        margin-top: 20px;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="lock-icon">🔒</div>
+      <div class="error-code">403</div>
+      <h1>Truy cập bị từ chối</h1>
+      <p>
+        Bạn không có quyền truy cập vào trang này. Vui lòng đăng nhập để tiếp
+        tục hoặc liên hệ quản trị viên nếu bạn cho rằng đây là lỗi.
+      </p>
+
+      <div class="button-group">
+        <a th:href="@{/login}" class="btn btn-primary"> 🔐 Đăng nhập </a>
+        <a th:href="@{/}" class="btn btn-secondary"> 🏠 Về trang chủ </a>
+      </div>
+
+      <p class="countdown-text" id="countdownText" style="display: none">
+        Tự động chuyển đến trang đăng nhập sau
+        <span id="countdown">10</span> giây...
+      </p>
+
+      <div class="info-box">
+        <p><strong>Mã lỗi:</strong> HTTP 403 Forbidden</p>
+        <p>
+          <strong>Thời gian:</strong>
+          <span
+            th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm:ss')}"
+          ></span>
+        </p>
+      </div>
+    </div>
+
+    <script th:inline="javascript">
+      // Kiểm tra nếu user chưa login thì tự động redirect sau 10 giây
+      var isAuthenticated = false;
+
+      if (!isAuthenticated) {
+        var countdownText = document.getElementById("countdownText");
+        var countdownSpan = document.getElementById("countdown");
+        countdownText.style.display = "block";
+
+        var countdown = 10;
+        var redirectTimer = setInterval(function () {
+          countdown--;
+          countdownSpan.textContent = countdown;
+
+          if (countdown <= 0) {
+            clearInterval(redirectTimer);
+            window.location.href = "/login";
+          }
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

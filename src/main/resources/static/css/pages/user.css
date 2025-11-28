@@ -1,0 +1,5 @@
+/* static/css/pages/users.css */
+#userTable tbody tr:hover {
+    background-color: #f8f9fa;
+    cursor: pointer;
+}

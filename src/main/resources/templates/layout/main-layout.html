@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title layout:title-pattern="$CONTENT_TITLE - IOT LAND">My App</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" th:href="@{/css/layout/layout.css}" />
+    <link rel="stylesheet" th:href="@{/css/components/sidebar.css}" />
+  </head>
+  <body class="d-flex">
+    <!-- Sidebar -->
+    <div th:replace="components/sidebar :: sidebar"></div>
+
+    <!-- Main content -->
+    <main class="flex-grow-1 p-3 main-content" id="content">
+      <!-- Header -->
+      <div
+        class="page-header d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+        th:if="${pageTitle}"
+      >
+        <h2 class="header-title m-0" th:text="${pageTitle}">Header</h2>
+      </div>
+
+      <!-- Nội dung chính của page -->
+      <section layout:fragment="content"></section>
+    </main>
+
+    <!-- Modal skeleton -->
+    <div class="modal fade" id="customModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Thông tin</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body" id="customModalContent">
+            <!-- Nội dung sẽ được inject -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal cho biểu đồ -->
+<div class="modal fade" id="chartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Thông tin</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Đóng"
+        ></button>
+      </div>
+      <div class="modal-body" id="chartModalContent">
+        <!-- Nội dung sẽ được inject -->
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Toast container global (JS sẽ trigger theo nhu cầu) -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 2000" id="globalToastContainer">
+  <div id="globalToast" class="toast align-items-center text-bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div id="globalToastMessage" class="toast-body">
+        <!-- Message sẽ được inject -->
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container flash (chỉ hiển thị nếu có flash attribute) -->
+<div th:if="${success}" class="toast-container position-fixed top-0 end-0 p-3" id="flashToastContainer">
+  <div class="toast align-items-center bg-success-subtle text-success-emphasis border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body d-flex align-items-center">
+        <img th:src="@{/icons/icn-checked.svg}" alt="checked" width="24" height="24" class="me-2" />
+        <span class="fw-semibold" th:text="${success}">Thông báo thành công!</span>
+      </div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<button id="backToTopBtn"><i class="bi bi-arrow-up"></i></button>
+  
+    <!-- JS chung -->
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script th:src="@{/js/components/sidebar.js}"></script>
+    <script th:src="@{/js/layout/layout.js}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Show tất cả toast global bình thường (nếu cần)
+            const globalToastEl = document.querySelectorAll("#globalToastContainer .toast");
+            globalToastEl.forEach(function (toastEl) {
+            new bootstrap.Toast(toastEl); // chưa show, JS gọi show khi muốn
+            });
+
+            // Show toast flash (chỉ khi có flash attribute)
+            const flashToastEl = document.querySelectorAll("#flashToastContainer .toast");
+            flashToastEl.forEach(function (toastEl) {
+            new bootstrap.Toast(toastEl).show();
+            });
+        });
+        
+        function checkScreen() {
+          if (window.innerWidth < 900) {
+            window.location.href = "/only-desktop";
+          }
+        }
+        checkScreen();
+        window.addEventListener('resize', checkScreen);
+
+        // Back to top
+        document.addEventListener("DOMContentLoaded", function () {
+          const backToTopBtn = document.getElementById("backToTopBtn");
+
+          // Hiện/ẩn khi scroll
+          window.addEventListener("scroll", function () {
+            if (window.scrollY > 300) {
+              backToTopBtn.style.display = "block";
+            } else {
+              backToTopBtn.style.display = "none";
+            }
+          });
+
+          // Cuộn lên đầu trang
+          backToTopBtn.addEventListener("click", function () {
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth"
+            });
+          });
+        });
+    </script>
+    </script>
+    <!-- JS riêng của từng page -->
+    <section layout:fragment="scripts"></section>
+
+  </body>
+</html>

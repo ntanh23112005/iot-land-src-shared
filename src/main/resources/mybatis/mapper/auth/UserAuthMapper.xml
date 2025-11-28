@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.iot.iotland.auth.mapper.UserAuthMapper">
+
+    <resultMap id="UserResultMap" type="com.iot.iotland.auth.entity.UserAuth">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="hoVaTen" column="ho_va_ten"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="description" column="description"/>
+        <result property="isActive" column="is_active" jdbcType="BIT"/>
+        <result property="status" column="status"/>
+        <result property="noted" column="noted"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="BIT"/>
+        <result property="roleId" column="role_id"/>
+    </resultMap>
+
+    <select id="findUserByUsername" resultMap="UserResultMap" parameterType="string">
+        SELECT u.user_id,
+               u.username,
+               u.password,
+               u.is_active,
+               u.is_deleted,
+               u.ho_va_ten,
+               u.phone_number,
+               u.status,
+               r.role_id,
+               r.role_name
+        FROM sys_user u
+                 JOIN sys_role r ON u.role_id = r.role_id
+        WHERE u.username = #{username}
+    </select>
+
+    <select id="getRoleIdByUsername" resultType="Integer" parameterType="string">
+        SELECT role_id
+        FROM sys_user
+        WHERE username = #{username}
+          AND is_active = true
+          AND is_deleted = false
+    </select>
+</mapper>

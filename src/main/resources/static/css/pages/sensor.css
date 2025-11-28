@@ -1,0 +1,14 @@
+#sensorTable tbody tr:hover {
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+.sensor-status-active {
+    color: #00a100;
+    background: #e7ffb9;
+}
+
+.sensor-status-inactive {
+    color: #ff0000;
+    background: #fdd7da;
+}

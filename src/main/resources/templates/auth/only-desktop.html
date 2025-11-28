@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Only</title>
+    <link rel="stylesheet" th:href="@{/css/layout/layout.css}" />
+    <style>
+      :root {
+        --primary-color: #d49a6a;
+        --primary-dark: #b87449;
+        --primary-light: #e0a978;
+        --bg-light: #fffdf9;
+        --bg-warm: #fff7ef;
+        --bg-cream: #f9eee3;
+        --text-dark: #5a4633;
+        --text-primary: #2b2b2b;
+        --text-muted: #666;
+        --shadow-primary: rgba(90, 70, 51, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--primary-light) 0%,
+          var(--primary-dark) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Animated background elements */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(212, 154, 106, 0.2) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        top: -250px;
+        right: -250px;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(184, 116, 73, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        bottom: -200px;
+        left: -200px;
+        animation: float 10s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(30px, -30px) scale(1.1);
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .card {
+        background: var(--bg-light);
+        padding: 60px 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px var(--shadow-primary);
+        text-align: center;
+        animation: fadeIn 0.6s ease-out;
+        border-top: 5px solid var(--primary-color);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .icon-wrapper {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 30px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--primary-dark) 100%
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(212, 154, 106, 0.3);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 10px 30px rgba(212, 154, 106, 0.3);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 15px 40px rgba(212, 154, 106, 0.4);
+        }
+      }
+
+      .icon-wrapper svg {
+        width: 60px;
+        height: 60px;
+        fill: white;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      h1 {
+        color: var(--text-dark);
+        font-size: 32px;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        color: var(--primary-dark);
+        font-weight: 600;
+        margin-bottom: 25px;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--text-muted);
+        margin-bottom: 35px;
+      }
+
+      .features {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .feature-item {
+        flex: 1;
+        min-width: 150px;
+        padding: 20px;
+        background: var(--bg-warm);
+        border-radius: 12px;
+        border: 2px solid rgba(212, 154, 106, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .feature-item:hover {
+        background: var(--bg-cream);
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(212, 154, 106, 0.3);
+      }
+
+      .feature-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .feature-text {
+        font-size: 0.9rem;
+        color: var(--text-dark);
+        font-weight: 500;
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--primary-color),
+          transparent
+        );
+        margin: 30px 0;
+      }
+
+      @media (max-width: 600px) {
+        .card {
+          padding: 40px 30px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+
+        .icon-wrapper {
+          width: 100px;
+          height: 100px;
+        }
+
+        .icon-wrapper svg {
+          width: 50px;
+          height: 50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="icon-wrapper">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h3l-1 1v2h12v-2l-1-1h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"
+            />
+          </svg>
+        </div>
+
+        <h1>Chỉ Hỗ Trợ Desktop</h1>
+        <div class="subtitle">Desktop Only Experience</div>
+
+        <p>
+          Trang web này được tối ưu hóa cho máy tính để bàn và laptop.<br />
+          Vui lòng truy cập bằng thiết bị có màn hình lớn hơn để có trải nghiệm
+          tốt nhất.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="features">
+          <div class="feature-item">
+            <div class="feature-icon">💻</div>
+            <div class="feature-text">Giao diện<br />phức tạp</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">Biểu đồ<br />chi tiết</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">Hiệu suất<br />cao</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

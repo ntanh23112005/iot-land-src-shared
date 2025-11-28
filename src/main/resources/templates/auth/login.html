@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link th:href="@{/css/login/login.css}" rel="stylesheet"/>
+</head>
+<body>
+<div
+        class="d-flex justify-content-center align-items-center full-container"
+>
+    <div class="card login-card w-100">
+        <!-- Bên ảnh -->
+        <div class="login-image d-none d-lg-block">
+            <img
+                    th:src="@{/images/login-background.png}"
+                    class="img-fluid h-100 w-100"
+                    alt="Login Image"
+                    style="object-fit: cover"
+            />
+        </div>
+
+        <!-- Bên form -->
+        <div class="login-form-container">
+
+
+            <div
+                    class="d-flex flex-column flex-grow-1 gap-3 justify-content-center"
+            >
+                <div class="d-flex align-items-center justify-content-center mb-5">
+                    <img
+                            th:src="@{/images/fpt-logo.png}"
+                            style="width: 300px; height: 80px"
+                            alt="Logo"
+                    />
+                </div>
+
+                <div class="system-title mt-3">
+                    HỆ THỐNG TỰ ĐỘNG HÓA NÔNG NGHIỆP VIỆT NAM
+                </div>
+                <div class="login-subtitle">ĐĂNG NHẬP ĐỂ TIẾP TỤC</div>
+
+                <div class="d-flex flex-column gap-4">
+                    <form action="/login" method="post">
+                        <div class="form-floating-wrapper">
+                            <div class="mh-100">
+                                <img
+                                        src="/icons/icn-user.svg"
+                                        class="w-100 h-100"
+                                        alt="User Icon"
+                                />
+                            </div>
+                            <input
+                                    name="username"
+                                    type="text"
+                                    class="form-control floating-input ms-2"
+                                    placeholder=" "
+                                    required
+                            />
+                            <label class="floating-label">Tên đăng nhập</label>
+                        </div>
+                        <div class="form-floating-wrapper mb-3">
+                            <div class="mh-100">
+                                <img
+                                        src="/icons/icn-password.svg"
+                                        class="w-100 h-100 mr-3"
+                                        alt="Password Icon"
+                                />
+                            </div>
+                            <input
+                                    name="password"
+                                    type="password"
+                                    class="form-control floating-input ms-2"
+                                    placeholder=" "
+                                    required
+                            />
+                            <label class="floating-label">Mật khẩu</label>
+                        </div>
+                        <p
+                                th:if="${error}"
+                                th:text="${error}"
+                                class="text-danger mt-3"
+                        ></p>
+                        <button
+                                type="submit"
+                                class="btn btn-login w-100 mt-3 py-2 rounded-3"
+                        >
+                            Đăng nhập
+                        </button>
+                        <a
+                                th:href="@{/forgot-password}"
+                                class="d-flex justify-content-end mt-3"
+                        >Quên mật khẩu ?</a
+                        >
+                    </form>
+                </div>
+            </div>
+            <div class="login-footer mt-4">
+                <div class="fpt-devline">
+                    <img th:src="@{/images/fpt-logo.png}" src="/images/fpt-logo.png" alt="FPT POLYTECHNIC"
+                         class="fpt-logo"/>
+                    <span class="fpt-divider" aria-hidden="true"></span>
+                    <div class="fpt-text">
+                        <div class="fpt-text-line1">Đơn vị phát triển phần mềm</div>
+                        <div class="fpt-text-line2">Trường Cao Đẳng FPT Polytechnic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast container flash (chỉ hiển thị nếu có flash attribute) -->
+<div
+        th:if="${success}"
+        class="toast-container position-fixed top-0 end-0 p-3"
+        id="flashToastContainer"
+>
+    <div
+            class="toast align-items-center bg-success-subtle text-success-emphasis border-0"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+    >
+        <div class="d-flex">
+            <div class="toast-body d-flex align-items-center">
+                <img
+                        th:src="@{/icons/icn-checked.svg}"
+                        alt="checked"
+                        width="24"
+                        height="24"
+                        class="me-2"
+                />
+                <span class="fw-semibold" th:text="${success}"
+                >Thông báo thành công!</span
+                >
+            </div>
+            <button
+                    type="button"
+                    class="btn-close me-2 m-auto"
+                    data-bs-dismiss="toast"
+                    aria-label="Close"
+            ></button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Show tất cả toast global bình thường (nếu cần)
+        const globalToastEl = document.querySelectorAll(
+            "#globalToastContainer .toast"
+        );
+        globalToastEl.forEach(function (toastEl) {
+            new bootstrap.Toast(toastEl); // chưa show, JS gọi show khi muốn
+        });
+
+        // Show toast flash (chỉ khi có flash attribute)
+        const flashToastEl = document.querySelectorAll(
+            "#flashToastContainer .toast"
+        );
+        flashToastEl.forEach(function (toastEl) {
+            new bootstrap.Toast(toastEl).show();
+        });
+    });
+</script>
+</body>
+</html>

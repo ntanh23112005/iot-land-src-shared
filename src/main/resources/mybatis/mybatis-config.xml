@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+    <!-- Global Settings -->
+    <settings>
+        <!-- DB snake_case ↔ Java camelCase -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <!-- Log SQL to console -->
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+    </settings>
+
+    <!-- Type Aliases (scan all entity packages) -->
+    <typeAliases>
+        <typeAlias type="com.iot.iotland.domain.entity.Domain" alias="Domain"/>
+
+        <package name="com.iot.iotland.auth.entity"/>
+        <package name="com.iot.iotland.user.entity"/>
+        <!-- .....  Some Package need scan -->
+
+
+    </typeAliases>
+
+    <!-- Mappers -->
+    <mappers>
+        <!-- Explicit XML mappers (if any) (Use File mapper.xml)-->
+        <mapper resource="mapper/auth/UserAuthMapper.xml"/>
+        <mapper resource="mapper/user/UserMapper.xml"/>
+        <!-- ....  Some mapper -->
+
+        <!-- Annotation-based mappers (Use Annotation) -->
+        <package name="com.iot.iotland.auth.mapper"/>
+        <!-- .....  Some Package need scan -->
+        <package name="com.iot.iotland.dashboard.mapper"/>
+    </mappers>
+</configuration>

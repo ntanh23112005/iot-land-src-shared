@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.iot.iotland.domain.mapper.DomainMapper">
+
+    <resultMap id="DomainResultMap" type="com.iot.iotland.domain.entity.Domain">
+        <id property="domainId" column="id_domain"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="createdAt" column="created_day"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedAt" column="updated_day"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="codeIotDomain" column="code_iot_domain"/>
+        <result property="userId" column="user_id"/>
+        <!-- Plot fields (optional) -->
+        <result property="plotName" column="plot_name"/>
+        <result property="plotArea" column="plot_area"/>
+        <result property="plotLatitude" column="plot_latitude"/>
+        <result property="plotLongitude" column="plot_longitude"/>
+        <result property="plotDescription" column="plot_description"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="Domain" useGeneratedKeys="true" keyProperty="domainId">
+        INSERT INTO u_domain (
+        name,
+        description,
+        created_day,
+        created_by,
+        updated_day,
+        updated_by,
+        code_iot_domain,
+        user_id
+        <if test="plotName != null">, plot_name</if>
+        <if test="plotArea != null">, plot_area</if>
+        <if test="plotLatitude != null">, plot_latitude</if>
+        <if test="plotLongitude != null">, plot_longitude</if>
+        <if test="plotDescription != null">, plot_description</if>
+        )
+        VALUES (
+        #{name},
+        #{description},
+        NOW(),
+        #{createdBy},
+        NOW(),
+        #{updatedBy},
+        #{codeIotDomain},
+        #{userId}
+        <if test="plotName != null">, #{plotName}</if>
+        <if test="plotArea != null">, #{plotArea}</if>
+        <if test="plotLatitude != null">, #{plotLatitude}</if>
+        <if test="plotLongitude != null">, #{plotLongitude}</if>
+        <if test="plotDescription != null">, #{plotDescription}</if>
+        )
+    </insert>
+
+    <update id="update" parameterType="Domain">
+        UPDATE u_domain
+        SET
+        user_id = #{userId},
+        name = #{name},
+        description = #{description},
+        updated_day = NOW(),
+        updated_by = #{updatedBy},
+        code_iot_domain = #{codeIotDomain}
+        <if test="plotName != null">, plot_name = #{plotName}</if>
+        <if test="plotArea != null">, plot_area = #{plotArea}</if>
+        <if test="plotLatitude != null">, plot_latitude = #{plotLatitude}</if>
+        <if test="plotLongitude != null">, plot_longitude = #{plotLongitude}</if>
+        <if test="plotDescription != null">, plot_description = #{plotDescription}</if>
+        WHERE id_domain = #{domainId}
+    </update>
+
+    <!-- Cập nhật code_iot_domain riêng -->
+    <update id="updateCode">
+        UPDATE u_domain
+        SET code_iot_domain = #{code},
+            updated_day     = NOW()
+        WHERE id_domain = #{domainId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM u_domain
+        WHERE id_domain = #{domainId}
+    </delete>
+
+    <sql id="Domain">
+        SELECT id_domain,
+               user_id,
+               name,
+               description,
+               created_day,
+               created_by,
+               updated_day,
+               updated_by,
+               code_iot_domain,
+               plot_name,
+               plot_area,
+               plot_latitude,
+               plot_longitude,
+               plot_description
+        FROM u_domain
+    </sql>
+
+    <select id="findAll" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        ORDER BY created_day DESC
+    </select>
+
+    <select id="findAllPaged" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        ORDER BY created_day DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*)
+        FROM u_domain
+    </select>
+
+    <select id="findById" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        WHERE id_domain = #{domainId}
+    </select>
+
+    <select id="findByUserId" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- New: find by reference code (code_iot_domain) -->
+    <select id="findByReference" parameterType="string" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        WHERE code_iot_domain = #{referenceCode}
+    </select>
+
+    <select id="findNewDomain" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        ORDER BY id_domain DESC
+        LIMIT 1
+    </select>
+
+    <select id="findByCodeIotDomain" parameterType="string" resultMap="DomainResultMap">
+        <include refid="Domain"/>
+        WHERE code_iot_domain = #{codeIotDomain}
+    </select>
+
+
+    <!-- Validation helpers -->
+    <!-- kiểm tra tồn tại id -->
+    <!-- kiểm tra tồn tại user id -->
+    <select id="existsByUserId" parameterType="int" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM u_domain
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="existsById" parameterType="int" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM u_domain
+        WHERE id_domain = #{domainId}
+    </select>
+
+    <select id="countByCodeIotDomain" parameterType="string" resultType="int">
+        SELECT COUNT(1)
+        FROM u_domain
+        WHERE code_iot_domain = #{codeIotDomain}
+    </select>
+
+    <!-- kiểm tra tồn tại reference code
+    <select id="existsByReference" parameterType="string" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM u_domain WHERE code_iot_domain = #{referenceCode}
+    </select> -->
+
+    <!-- kiểm tra tồn tại code_iot_domain -->
+    <select id="existsByCodeIotDomain" parameterType="string" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM u_domain
+        WHERE code_iot_domain = #{codeIotDomain}
+    </select>
+
+
+</mapper>
+
+

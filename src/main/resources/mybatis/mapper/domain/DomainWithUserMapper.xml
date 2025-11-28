@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.iot.iotland.domain.mapper.DomainWithUserMapper">
+
+    <!-- Join with sys_user -->
+    <resultMap id="DomainWithUserResult" type="com.iot.iotland.domain.dto.response.DomainWithUserDtoResponse">
+        <association property="domain" javaType="com.iot.iotland.domain.dto.response.DomainDtoResponse">
+            <id property="domainId" column="id_domain"/>
+            <result property="name" column="name"/>
+            <result property="description" column="description"/>
+            <result property="codeIotDomain" column="code_iot_domain"/>
+            <result property="userId" column="user_id"/>
+            <result property="createdAt" column="created_day"/>
+            <result property="updatedAt" column="updated_day"/>
+            <result property="createdBy" column="created_by"/>
+            <result property="updatedBy" column="updated_by"/>
+            <result property="plotName" column="plot_name"/>
+            <result property="plotArea" column="plot_area"/>
+            <result property="plotDescription" column="plot_description"/>
+            <result property="plotLatitude" column="plot_latitude"/>
+            <result property="plotLongitude" column="plot_longitude"/>
+        </association>
+
+        <association property="user" javaType="com.iot.iotland.user.dto.response.UserResponseDto">
+            <id property="userId" column="user_id"/>
+            <result property="username" column="username"/>
+            <result property="password" column="password"/>
+            <result property="hoVaTen" column="ho_va_ten"/>
+            <result property="email" column="email"/>
+            <result property="phoneNumber" column="phone_number"/>
+            <result property="status" column="user_status"/>
+            <result property="isActive" column="is_active"/>
+            <result property="isDeleted" column="is_deleted"/>
+            <result property="roleId" column="role_id"/>
+            <result property="codeIotUser" column="code_iot_user"/>
+            <result property="createdAt" column="created_day"/>
+            <result property="updatedAt" column="updated_day"/>
+            <result property="createdBy" column="created_by"/>
+            <result property="updatedBy" column="updated_by"/>
+        </association>
+    </resultMap>
+
+    <!-- Join query to return DomainWithUserDtoResponse -->
+    <!-- Find by domain id -->
+    <sql id="DomainWithUser">
+        SELECT d.id_domain,
+               d.name,
+               d.description,
+               d.code_iot_domain,
+               d.user_id,
+               d.created_day,
+               d.created_by,
+               d.updated_day,
+               d.updated_by,
+               d.plot_name,
+               d.plot_area,
+               d.plot_description,
+               d.plot_latitude,
+               d.plot_longitude,
+               u.username,
+               u.password,
+               u.ho_va_ten,
+               u.email,
+               u.phone_number,
+               u.is_active,
+               u.status,
+               u.is_deleted,
+               u.role_id,
+               u.code_iot_user,
+               u.created_by,
+               u.created_day,
+               u.updated_by,
+               u.updated_day
+        FROM u_domain d
+                 JOIN sys_user u ON d.user_id = u.user_id
+    </sql>
+    <select id="findWithUserById" resultMap="com.iot.iotland.domain.mapper.DomainWithUserMapper.DomainWithUserResult"
+            parameterType="int">
+        <include refid="DomainWithUser"/>
+        WHERE d.id_domain = #{domainId}
+        ORDER BY d.id_domain DESC
+    </select>
+
+    <!-- Find by user id -->
+    <select id="findWithUserByUserId"
+            resultMap="com.iot.iotland.domain.mapper.DomainWithUserMapper.DomainWithUserResult" parameterType="int">
+        <include refid="DomainWithUser"/>
+        WHERE d.user_id = #{userId}
+        ORDER BY d.id_domain DESC
+    </select>
+
+    <select id="findDomainWithUserAllPaged" resultMap="DomainWithUserResult" parameterType="map">
+        <include refid="DomainWithUser"/>
+        <where>
+            <if test="searchDomain != null and searchDomain != ''">
+                AND (d.name LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.description LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.code_iot_domain LIKE CONCAT('%', LOWER(#{searchDomain}), '%'))
+            </if>
+            <if test="searchUserName != null and searchUserName != ''">
+                AND (d.user_id LIKE CONCAT('%', LOWER(#{searchUserName}), '%')
+                OR u.username LIKE CONCAT('%', LOWER(#{searchUserName}), '%')
+                OR u.ho_va_ten LIKE CONCAT('%', LOWER(#{searchUserName}), '%')
+                OR u.code_iot_user LIKE CONCAT('%', LOWER(#{searchUserName}), '%'))
+            </if>
+            <if test="searchUserPhone != null and searchUserPhone != ''">
+                AND u.phone_number LIKE CONCAT('%', LOWER(#{searchUserPhone}), '%')
+            </if>
+            <if test="searchUserEmail != null and searchUserEmail != ''">
+                AND u.email LIKE CONCAT('%', LOWER(#{searchUserEmail}), '%')
+            </if>
+        </where>
+        ORDER BY d.id_domain DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countWithSearch" resultType="long" parameterType="map">
+        SELECT COUNT(*)
+        FROM u_domain d
+        JOIN sys_user u ON d.user_id = u.user_id
+        <where>
+            <if test="searchDomain != null and searchDomain != ''">
+                AND (d.name LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.description LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.code_iot_domain LIKE CONCAT('%', LOWER(#{searchDomain}), '%'))
+            </if>
+            <if test="searchUserName != null and searchUserName != ''">
+                AND (d.user_id LIKE CONCAT('%', LOWER(#{searchUserName}), '%')
+                OR u.username LIKE CONCAT('%', LOWER(#{searchUserName}), '%')
+                OR u.ho_va_ten LIKE CONCAT('%', LOWER(#{searchUserName}), '%')
+                OR u.code_iot_user LIKE CONCAT('%', LOWER(#{searchUserName}), '%'))
+            </if>
+            <if test="searchUserPhone != null and searchUserPhone != ''">
+                AND u.phone_number LIKE CONCAT('%', LOWER(#{searchUserPhone}), '%')
+            </if>
+            <if test="searchUserEmail != null and searchUserEmail != ''">
+                AND u.email LIKE CONCAT('%', LOWER(#{searchUserEmail}), '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="findDomainWithUserAllPagedByUsername" resultMap="DomainWithUserResult" parameterType="map">
+        <include refid="DomainWithUser"/>
+        <where>
+            <if test="searchDomain != null and searchDomain != ''">
+                AND (d.name LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.description LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.code_iot_domain LIKE CONCAT('%', LOWER(#{searchDomain}), '%'))
+            </if>
+            <if test="searchUserName != null and searchUserName != ''">
+                AND u.username = #{searchUserName}
+            </if>
+        </where>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countWithSearchByUsername" resultType="long" parameterType="map">
+        SELECT COUNT(*)
+        FROM u_domain d
+        JOIN sys_user u ON d.user_id = u.user_id
+        <where>
+            <if test="searchDomain != null and searchDomain != ''">
+                AND (d.name LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.description LIKE CONCAT('%', LOWER(#{searchDomain}), '%')
+                OR d.code_iot_domain LIKE CONCAT('%', LOWER(#{searchDomain}), '%'))
+            </if>
+            <if test="searchUserName != null and searchUserName != ''">
+                AND u.username = #{searchUserName}
+            </if>
+        </where>
+    </select>
+
+</mapper>
+
+

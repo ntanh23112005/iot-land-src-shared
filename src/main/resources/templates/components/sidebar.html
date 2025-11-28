@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Sidebar Component</title>
+  </head>
+  <body>
+    <div th:fragment="sidebar" class="sidebar-wrapper">
+      <!-- Sidebar content -->
+      <div id="sidebar" class="d-flex flex-column">
+        <div>
+          <div
+            class="sidebar-header d-flex justify-content-between align-items-center"
+          >
+            <a href="/" class="logo">
+              <div class="d-flex align-items-center w-100 gap-4">
+                <i
+                  id="toggleSidebarLogo"
+                  class="bi bi-router-fill logo-icon"
+                ></i>
+                <h3 class="logo-text">IOT LAND</h3>
+              </div>
+            </a>
+            <button id="toggleSidebarHeader" class="sidebar-toggle">
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+          <div
+            id="hiddenToggle"
+            class="align-items-center d-flex justify-content-center mb-3 d-none"
+          >
+            <button
+              id="toggleSidebar"
+              class="sidebar-toggle align-items-center"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+
+          <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center rounded"
+                th:href="@{/home}"
+                th:classappend="${currentPath == '/home' ? ' active' : ''}"
+              >
+                <i class="bi bi-house nav-icon"></i>
+                <span class="menu-text ms-2">Bảng thống kê</span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center rounded"
+                th:href="@{/users}"
+                th:classappend="${currentPath.startsWith('/users') ? ' active' : ''}"
+              >
+                <i class="bi bi-people-fill"></i>
+                <span class="menu-text ms-2">Quản lý người dùng</span>
+              </a>
+            </li>
+
+            <!-- <li class="nav-item">
+                    <a
+                            class="nav-link d-flex align-items-center rounded"
+                            th:href="@{/landplots}"
+                            th:classappend="${currentPath.startsWith('/landplots') ? ' active' : ''}"
+                    >
+                        <i class="bi bi-bricks"></i>
+                        <span class="menu-text ms-2">Quản lý lô đất</span>
+                    </a>
+                </li> -->
+
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center rounded"
+                th:href="@{/domains}"
+                th:classappend="${currentPath.startsWith('/domains') ? ' active' : ''}"
+              >
+                <i class="bi bi-database-fill"></i>
+                <span class="menu-text ms-2">Quản lý máy chủ</span>
+              </a>
+            </li>
+
+            <!-- <li class="nav-item">
+                    <a
+                            class="nav-link d-flex align-items-center rounded"
+                            th:href="@{/sensors}"
+                            th:classappend="${currentPath.startsWith('/sensors') ? ' active' : ''}"
+                    >
+                        <i class="bi bi-robot"></i>
+                        <span class="menu-text ms-2">Quản lý cảm biến</span>
+                    </a>
+                </li> -->
+
+            <!-- TODO: MỞ LẠI KHI FLOW THAY ĐỔI LIÊN QUAN -->
+            <!-- <li class="nav-item">
+                  <a
+                    class="nav-link d-flex align-items-center rounded"
+                    th:href="@{/sensor-histories}"
+                    th:classappend="${currentPath.startsWith('/sensor-histories') ? ' active' : ''}"
+                  >
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span class="menu-text ms-2">Thông tin thổ nhưỡng</span>
+                  </a>
+                </li> -->
+          </ul>
+        </div>
+        <div class="mt-auto">
+          <form
+            action="/logout"
+            method="GET"
+            onsubmit="localStorage.removeItem('loggedUserIotLand');"
+          >
+            <button
+              type="submit"
+              class="footer-nav-item w-100 d-flex gap-1 align-items-center rounded text-decoration-none"
+            >
+              <i class="bi bi-box-arrow-right nav-icon"></i>
+              <span class="menu-text ms-2">Đăng xuất</span>
+            </button>
+          </form>
+
+          <div id="fpt-footer-made-in" class="login-footer mt-4">
+            <div class="fpt-devline">
+              <img
+                th:src="@{/images/fpt-logo.png}"
+                src="/images/fpt-logo.png"
+                alt="FPT POLYTECHNIC"
+                class="fpt-logo"
+              />
+              <span class="fpt-divider" aria-hidden="true"></span>
+              <div class="fpt-text">
+                <div class="fpt-text-line1">Đơn vị phát triển phần mềm</div>
+                <div class="fpt-text-line2">
+                  Trường Cao Đẳng FPT Polytechnic
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,497 @@
+/* ==================== DASHBOARD STYLES ==================== */
+/* Base styles */
+.dashboard-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  margin-bottom: 36px;
+  text-align: left;
+  padding: 24px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(76, 162, 107, 0.08) 0%,
+    rgba(212, 154, 106, 0.08) 100%
+  );
+  border-radius: 20px;
+  border: 1px solid rgba(76, 162, 107, 0.15);
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  color: #4ca26b;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(76, 162, 107, 0.1);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 16px;
+}
+
+.dashboard-title i {
+  font-size: 2.2rem;
+}
+
+.dashboard-subtitle {
+  font-size: 1.1rem;
+  color: #5a4633;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+/* ==================== SUMMARY CARDS ==================== */
+.summary-section {
+  margin-bottom: 32px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.summary-card {
+  background: linear-gradient(135deg, #fff9f3 0%, #fff3e0 100%);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 6px 24px rgba(90, 70, 51, 0.12);
+  border: 1px solid #e0c9a8;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #4ca26b, #3b7a57);
+  border-radius: 20px 20px 0 0;
+}
+
+.summary-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(90, 70, 51, 0.2);
+}
+
+.card-icon {
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#cardUsers .card-icon {
+  background: linear-gradient(135deg, #4ca26b, #3b7a57);
+}
+
+#cardDomains .card-icon {
+  background: linear-gradient(135deg, #d49a6a, #b87449);
+}
+
+#cardSensors .card-icon {
+  background: linear-gradient(135deg, #4ea1f2, #3b8cd8);
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #5a4633;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.85;
+}
+
+.card-value {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #2b2b2b;
+  line-height: 1;
+}
+
+/* Loading animation */
+.loading {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(76, 162, 107, 0.3);
+  border-radius: 50%;
+  border-top-color: #4ca26b;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== SECTION ROWS ==================== */
+.section-row {
+  margin-bottom: 28px;
+}
+
+.row-2-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.row-3-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ==================== CHART CARDS ==================== */
+.chart-card {
+  background: linear-gradient(135deg, #fff9f3 0%, #fff3e0 100%);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(90, 70, 51, 0.12);
+  border: 1px solid #e0c9a8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4ca26b 0%, #d49a6a 50%, #4ea1f2 100%);
+  border-radius: 20px 20px 0 0;
+}
+
+.chart-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(90, 70, 51, 0.18);
+}
+
+.chart-card-fullwidth {
+  width: 100%;
+}
+
+.chart-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #5a4633;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-title i {
+  font-size: 1.35rem;
+  color: #4ca26b;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.chart-container-large {
+  height: 380px;
+}
+
+.chart-container-medium {
+  height: 340px;
+}
+
+.chart-container-small {
+  height: 260px;
+}
+
+/* ==================== TRENDS SECTION ==================== */
+.trends-section {
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 2px solid rgba(76, 162, 107, 0.15);
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #4ca26b;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 8px;
+}
+
+.section-title i {
+  font-size: 1.7rem;
+}
+
+.trends-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1200px) {
+  .row-3-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trends-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .summary-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .row-2-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .row-3-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trends-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 20px 16px;
+  }
+
+  .dashboard-title {
+    font-size: 2rem;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard-title i {
+    font-size: 2rem;
+  }
+
+  .dashboard-subtitle {
+    font-size: 1rem;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .summary-card {
+    padding: 24px;
+  }
+
+  .card-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 30px;
+  }
+
+  .card-value {
+    font-size: 2.3rem;
+  }
+
+  .row-3-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .trends-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    height: 280px;
+  }
+
+  .chart-container-large {
+    height: 340px;
+  }
+
+  .chart-container-medium {
+    height: 300px;
+  }
+
+  .chart-container-small {
+    height: 250px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 16px 12px;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-title {
+    font-size: 1.7rem;
+  }
+
+  .dashboard-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .summary-card {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+  }
+
+  .card-value {
+    font-size: 2rem;
+  }
+
+  .chart-card {
+    padding: 20px;
+  }
+
+  .chart-title {
+    font-size: 1rem;
+    margin-bottom: 18px;
+  }
+
+  .chart-title i {
+    font-size: 1.15rem;
+  }
+
+  .chart-container {
+    height: 260px;
+  }
+
+  .chart-container-large {
+    height: 320px;
+  }
+
+  .chart-container-medium {
+    height: 280px;
+  }
+
+  .chart-container-small {
+    height: 240px;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .section-title i {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==================== UTILITIES ==================== */
+.text-center {
+  text-align: center;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  .summary-card,
+  .chart-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+
+  .summary-card:hover,
+  .chart-card:hover {
+    transform: none;
+  }
+
+  .section-row,
+  .trends-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chart-card {
+    margin-bottom: 20px;
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-card,
+.summary-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.summary-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.summary-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.summary-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
